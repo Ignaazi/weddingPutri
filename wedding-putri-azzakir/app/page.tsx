@@ -3,7 +3,7 @@
 import CoverDesktop from '@/components/desktop/CoverDesktop';
 import DashboardDesktop from '@/components/desktop/DashboardDesktop';
 import CoverMobile from '@/components/mobile/CoverMobile';
-import DashboardMobile from '@/components/mobile/DashboardMobile';
+import WalimatulMobile from '@/components/mobile/WalimatulMobile';
 import { useState } from 'react';
 
 export default function Home() {
@@ -14,7 +14,7 @@ export default function Home() {
   };
 
   return (
-    <main className="relative min-h-screen w-full bg-[#EAD8C8] overflow-x-hidden">
+    <main className="relative min-h-screen w-full bg-[#F4F3EE] overflow-x-hidden">
       {/* ==================== TAMPILAN DESKTOP ==================== */}
       <div className="hidden md:block">
         <CoverDesktop isOpen={isOpen} onOpen={handleOpen} />
@@ -24,7 +24,7 @@ export default function Home() {
       {/* ==================== TAMPILAN MOBILE ==================== */}
       <div className="block md:hidden">
         <CoverMobile isOpen={isOpen} onOpen={handleOpen} />
-        <DashboardMobile isOpen={isOpen} />
+        <WalimatulMobile isOpen={isOpen} />
       </div>
     </main>
   );
