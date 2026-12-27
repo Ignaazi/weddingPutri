@@ -4,8 +4,10 @@ import { motion } from 'framer-motion';
 import { Cinzel } from 'next/font/google';
 import Image from 'next/image';
 import AcaraMobile from './AcaraMobile';
+import GaleryMobile from './GaleryMobile';
 import NavbarMobile from './NavbarMobile';
 import PembukaMobile from './PembukaMobile';
+import RsvpMobile from './RsvpMobile';
 
 const cinzel = Cinzel({
   subsets: ['latin'],
@@ -93,6 +95,16 @@ export default function WalimatulMobile({ isOpen }: WalimatulMobileProps) {
         {/* SECTION 3: ACARA (Akad & Resepsi) */}
         <div id="acara" className="w-full">
           <AcaraMobile />
+        </div>
+
+        {/* SECTION 4: RSVP & UCAPAN */}
+        <div id="rsvp" className="w-full -mt-10">
+          <RsvpMobile />
+        </div>
+
+        {/* SECTION 5: GALERI FOTO */}
+        <div id="galeri" className="w-full">
+          <GaleryMobile />
         </div>
 
       </main>
