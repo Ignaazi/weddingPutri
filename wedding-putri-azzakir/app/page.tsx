@@ -11,14 +11,22 @@ export default function Home() {
 
   const handleOpen = () => {
     setIsOpen(true);
+    setTimeout(() => {
+      const el = document.getElementById('walimatul');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 50);
   };
 
   return (
-    <main className="relative min-h-screen w-full bg-[#F4F3EE] overflow-x-hidden">
+    <main
+      className={`relative w-full bg-[#F4F3EE] overflow-x-hidden ${
+        !isOpen ? 'h-screen overflow-y-hidden' : 'min-h-screen'
+      }`}
+    >
       {/* ==================== TAMPILAN DESKTOP ==================== */}
       <div className="hidden md:block">
-        <CoverDesktop isOpen={isOpen} onOpen={handleOpen} />
         <DashboardDesktop isOpen={isOpen} />
+        <CoverDesktop isOpen={isOpen} onOpen={handleOpen} />
       </div>
 
       {/* ==================== TAMPILAN MOBILE ==================== */}

@@ -182,6 +182,11 @@ export default function AcaraMobile() {
               Azzakir
             </span>
             <span
+              className={`${greatVibes.className} text-4xl text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] leading-[0.85]`}
+            >
+             &
+            </span>
+            <span
               className={`${greatVibes.className} text-4xl text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] leading-[0.95] ml-4`}
             >
               Putri

@@ -11,7 +11,7 @@ import RsvpMobile from './RsvpMobile';
 
 const cinzel = Cinzel({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500', '600', '700'],
 });
 
 interface WalimatulMobileProps {
@@ -19,10 +19,12 @@ interface WalimatulMobileProps {
 }
 
 export default function WalimatulMobile({ isOpen }: WalimatulMobileProps) {
-  if (!isOpen) return null;
-
   return (
-    <div className="relative min-h-screen w-full bg-[#F4F3EE] text-[#5A601E] overflow-x-hidden">
+    <div
+      className={`relative w-full bg-[#F4F3EE] text-[#5A601E] overflow-x-hidden ${
+        !isOpen ? 'h-screen overflow-y-hidden' : 'min-h-screen'
+      }`}
+    >
       {/* BACKGROUND FIXED (bg-all.jpg DIAM) */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <Image
@@ -37,7 +39,6 @@ export default function WalimatulMobile({ isOpen }: WalimatulMobileProps) {
 
       {/* KONTEN SCROLLABLE */}
       <main className="relative z-10 w-full flex flex-col items-center pb-28">
-        
         {/* SECTION 1: WALIMATUL */}
         <section
           id="walimatul"
@@ -64,11 +65,11 @@ export default function WalimatulMobile({ isOpen }: WalimatulMobileProps) {
 
           <motion.div
             initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="relative z-10 w-full max-w-[215px] flex flex-col items-center space-y-3 px-4 pt-28 pb-16 text-center"
+            animate={isOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="relative z-10 w-full max-w-[260px] flex flex-col items-center space-y-4 px-4 pt-25 pb-10 text-center"
           >
-            <p className="text-[11px] leading-[1.65] font-medium text-[#6F7529] text-balance drop-shadow-[0_1px_6px_rgba(255,255,255,0.95)]">
+            <p className="text-[13px] leading-[1.7] font-bold text-[#5A601E] text-balance drop-shadow-[0_1px_6px_rgba(255,255,255,0.95)]">
               &ldquo;Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia
               menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar
               kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan
@@ -77,10 +78,8 @@ export default function WalimatulMobile({ isOpen }: WalimatulMobileProps) {
               yang berpikir.&rdquo;
             </p>
 
-            <div className="w-8 h-px bg-[#7E8432]/40" />
-
             <p
-              className={`${cinzel.className} text-[10px] font-semibold tracking-[0.2em] text-[#5A601E] drop-shadow-[0_1px_6px_rgba(255,255,255,0.95)]`}
+              className={`${cinzel.className} text-[18px] font-bold tracking-[0.16em] text-[#5A601E] drop-shadow-[0_1px_6px_rgba(255,255,255,0.95)]`}
             >
               QS. Ar-Rum : 21
             </p>
@@ -106,11 +105,10 @@ export default function WalimatulMobile({ isOpen }: WalimatulMobileProps) {
         <div id="galeri" className="w-full">
           <GaleryMobile />
         </div>
-
       </main>
 
-      {/* NAVBAR MENGAPUNG */}
-      <NavbarMobile audioSrc="/music/romantis.mp3" />
+      {/* NAVBAR MENGAPUNG (Muncul setelah undangan dibuka) */}
+      {isOpen && <NavbarMobile audioSrc="/music/romantis.mp3" />}
     </div>
   );
 }
