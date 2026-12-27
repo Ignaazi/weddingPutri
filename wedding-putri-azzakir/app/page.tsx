@@ -4,10 +4,15 @@ import CoverDesktop from '@/components/desktop/CoverDesktop';
 import DashboardDesktop from '@/components/desktop/DashboardDesktop';
 import CoverMobile from '@/components/mobile/CoverMobile';
 import WalimatulMobile from '@/components/mobile/WalimatulMobile';
-import { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useState } from 'react';
 
-export default function Home() {
+function UndanganContent() {
   const [isOpen, setIsOpen] = useState(false);
+  const searchParams = useSearchParams();
+
+  // Ambil nama dari URL (?to=Nama+Tamu). Jika kosong, default "Nama Tamu"
+  const guestName = searchParams.get('to') || 'Nama Tamu';
 
   const handleOpen = () => {
     setIsOpen(true);
@@ -26,14 +31,30 @@ export default function Home() {
       {/* ==================== TAMPILAN DESKTOP ==================== */}
       <div className="hidden md:block">
         <DashboardDesktop isOpen={isOpen} />
-        <CoverDesktop isOpen={isOpen} onOpen={handleOpen} />
+        <CoverDesktop
+          isOpen={isOpen}
+          onOpen={handleOpen}
+          guestName={guestName}
+        />
       </div>
 
       {/* ==================== TAMPILAN MOBILE ==================== */}
       <div className="block md:hidden">
-        <CoverMobile isOpen={isOpen} onOpen={handleOpen} />
+        <CoverMobile
+          isOpen={isOpen}
+          onOpen={handleOpen}
+          guestName={guestName}
+        />
         <WalimatulMobile isOpen={isOpen} />
       </div>
     </main>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#F4F3EE]" />}>
+      <UndanganContent />
+    </Suspense>
   );
 }
